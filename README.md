@@ -31,6 +31,26 @@ Retrieves pickup details by pickup number, joining data from `dbo.pkup` and `dbo
 GET /api/lookup_pickup?pkup_nbr=12345
 ```
 
+```json
+{
+  "pkup_nbr": 12345,
+  "pkup_status": "CURRENT",
+  "pkup_ready_dte": "2026-07-20",
+  "pkup_ready_tim": "09:00:00",
+  "pkup_close_tim": "15:30:00",
+  "pkup_made_dte": null,
+  "pkup_made_tim": null,
+  "ship_name": "KEYSTONE MANUFACTURING",
+  "ship_city": "PITTSBURGH",
+  "ship_state": "PA",
+  "PUSeqStatus": null,
+  "signature": null,
+  "pkupship_count": 1
+}
+```
+
+`pkupship_count` is the number of `dbo.pkupship` rows the join returned for this pickup. The response fields (`PUSeqStatus`, `signature`) always reflect only the first of those rows — if `pkupship_count` is greater than 1, the shipment data is ambiguous and callers should not treat the returned `PUSeqStatus`/`signature` as authoritative.
+
 ## Prerequisites
 
 - Python 3.11
