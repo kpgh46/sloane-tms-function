@@ -46,6 +46,10 @@ VALUES (1004, 'COMPLETE', CAST(DATEADD(DAY, -2, GETDATE()) AS DATE), '08:00', '1
 INSERT INTO dbo.pkupship (pkup_nbr, PUSeqStatus, signature)
 VALUES (1004, 89, NULL);
 
+-- Second pkupship row for 1004 to exercise the multi-row (ambiguous) case
+INSERT INTO dbo.pkupship (pkup_nbr, PUSeqStatus, signature)
+VALUES (1004, 91, 'M. TORRES');
+
 -- Sanity check: the same join the function runs
 SELECT p.pkup_nbr, p.pkup_status, p.pkup_ready_dte, p.pkup_ready_tim,
        p.pkup_close_tim, p.pkup_made_dte, p.pkup_made_tim,

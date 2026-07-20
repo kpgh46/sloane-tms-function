@@ -48,7 +48,7 @@ def lookup_pickup(req: func.HttpRequest) -> func.HttpResponse:
             """,
             (pkup_nbr,),
         )
-        row = cursor.fetchone()
+        rows = cursor.fetchall()
         conn.close()
     except Exception as e:
         logging.error("Database error: %s", e)
@@ -58,16 +58,18 @@ def lookup_pickup(req: func.HttpRequest) -> func.HttpResponse:
             mimetype="application/json",
         )
 
-    if not row:
+    if not rows:
         return func.HttpResponse(
             json.dumps({"error": "not_found", "pkup_nbr": pkup_nbr}),
             status_code=404,
             mimetype="application/json",
         )
 
+    row = rows[0]
     for key, value in row.items():
-        if isinstance(value, (datetime.date, datetime.datetime)):
+        if isinstance(value, (datetime.date, datetime.datetime, datetime.time)):
             row[key] = value.isoformat()
+    row["pkupship_count"] = len(rows)
 
     return func.HttpResponse(
         json.dumps(row),
